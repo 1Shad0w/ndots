@@ -1,0 +1,72 @@
+# ndots core packages (installed via pacman/paru --needed)
+# Verified against Arch [core]/[extra] sync DB on 2026-12-28.
+# Do NOT add uwsm, libastal-niri-git, or nautilus.
+
+# Compositor & Wayland session
+niri
+xwayland-satellite
+xdg-desktop-portal
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+polkit-gnome
+gnome-keyring
+
+# Audio & media
+pipewire
+wireplumber
+pipewire-pulse
+playerctl
+brightnessctl
+
+# Networking & Bluetooth
+networkmanager
+bluez
+bluez-utils
+
+# Wallpaper & dynamic theming
+# Note: awww replaces and provides swww in Arch [extra]
+awww
+matugen
+
+# Terminal, shell & file manager
+kitty
+fish
+thunar
+gvfs
+thunar-archive-plugin
+file-roller
+
+# Wayland utilities & notifications
+wl-clipboard
+grim
+slurp
+libnotify
+jq
+socat
+
+# Fonts & icon rendering
+inter-font
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-emoji
+adwaita-icon-theme
+hicolor-icon-theme
+librsvg
+
+# GTK4 / AGS v3 build & runtime dependencies
+gtk4
+gtk4-layer-shell
+gjs
+gobject-introspection
+dart-sass
+typescript
+nodejs
+npm
+
+# Gaming helpers
+gamescope
+
+# AUR packages (to be verified live via paru in Task 0.3)
+aylurs-gtk-shell-git
+libastal-meta
+gtk4-session-lock

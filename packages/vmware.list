@@ -1,0 +1,5 @@
+# VMware guest integration packages (selected when DRM driver is vmwgfx)
+open-vm-tools
+gtkmm3
+mesa-utils
+vulkan-tools

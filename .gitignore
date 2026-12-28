@@ -1,0 +1,24 @@
+# Local machine state, symlinks, and generated Niri files
+config/niri/local/
+
+# AGS / Astal generated files & build artifacts
+config/ags/@girs/
+config/ags/node_modules/
+config/ags/dist/
+config/ags/widgets/custom-manifest.ts
+config/ags/styles/_matugen.scss
+config/ags/assets/icons-compiled/
+
+# Rust installer build artifacts
+installer/target/
+
+# Local PKGBUILD compilation artifacts
+pkgs/niri-custom/src/
+pkgs/niri-custom/pkg/
+pkgs/niri-custom/*.pkg.tar.*
+pkgs/niri-custom/niri/
+
+# OS / Editor noise
+.DS_Store
+*.swp
+*.bak
