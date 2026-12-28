@@ -1,0 +1,24 @@
+// ndots — Layer-shell rules for AGS v3 surfaces and wallpaper backdrop.
+// Note: Actual Wayland layer placement (TOP vs OVERLAY) is set by each AGS
+// Astal.Window itself so fullscreen games never obscure Notifications/OSD/Launcher.
+//
+// `local/style.kdl` (Task 1.4) loads AFTER this file and overrides
+// `background-effect` per preset (`glass`: strong blur, `flat`: off, `floating`: subtle blur).
+
+// Keep awww wallpaper daemon visible inside Niri Overview backdrop.
+layer-rule {
+    match namespace=r#"^awww-daemon"#
+    place-within-backdrop true
+}
+
+// Base blur hook for all ndots AGS v3 surfaces (default: disabled; enabled by style presets).
+// Namespace contract (SPEC.md §4):
+//   ndots-bar, ndots-launcher, ndots-quicksettings, ndots-calendar,
+//   ndots-notifications, ndots-osd, ndots-powermenu
+layer-rule {
+    match namespace=r#"^ndots-(bar|launcher|quicksettings|calendar|notifications|osd|powermenu)$"#
+    background-effect {
+        blur false
+        xray false
+    }
+}

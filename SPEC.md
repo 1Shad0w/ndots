@@ -100,12 +100,22 @@ When the user changes a preference in AGS Quick Settings (or via `ndots`):
 | :--- | :--- | :--- |
 | Bar (`widgets/bar/`) | `TOP` (`wlr-layer-shell`) | Workspaces, Active Window, Clock, MPRIS, Systray, Hardware, triggers |
 | Integrated Launcher (`widgets/launcher/`) | `OVERLAY` | Fuzzy `.desktop` app search (Astal Apps), keyboard-first navigation |
-| Integrated Lock Screen (`widgets/lockscreen/`) | `ext-session-lock-v1` (`gtk4-session-lock`) | PAM authentication, Matugen-themed clock/avatar, multi-monitor cover |
+| Integrated Lock Screen (`widgets/lockscreen/`) | `ext-session-lock-v1` (`Gtk4SessionLock`) | PAM authentication, Matugen-themed clock/avatar, multi-monitor cover |
 | Notifications & OSD (`widgets/notifications/`) | `OVERLAY` | Astal Notifd popups + Volume/Brightness/GamingMode OSD visible over fullscreen games |
 | Quick Settings (`widgets/quicksettings/`) | `OVERLAY` | WirePlumber audio, Network, Bluetooth, DND, Gaming Mode, live switchers (Style, Anim, Bar pos/hide, Wallpaper) |
 | Calendar (`widgets/calendar/`) | `OVERLAY` | Popover calendar + notification history center |
 | Hardware Monitor (`widgets/hardware/`) | `TOP` / `OVERLAY` | Compact bar stats + detailed popover (CPU via `/proc/stat`, RAM via `/proc/meminfo`, NVIDIA GPU/VRAM via `nvidia-smi` with DRM sysfs fallback) |
 | Power Menu (`widgets/powermenu/`) | `OVERLAY` | Lock (AGS Lock Screen), Logout (`niri msg action quit`), Reboot, Shutdown |
+
+### AGS Layer-Shell Namespace Contract
+All AGS `Astal.Window` surfaces MUST declare the matching `namespace` so `config/niri/modules/layer-rules.kdl` and `presets/styles/*.kdl` apply `background-effect` blur consistently:
+- `ndots-bar` (`TOP`)
+- `ndots-launcher` (`OVERLAY`)
+- `ndots-quicksettings` (`OVERLAY`)
+- `ndots-calendar` (`OVERLAY`)
+- `ndots-notifications` (`OVERLAY`)
+- `ndots-osd` (`OVERLAY`)
+- `ndots-powermenu` (`OVERLAY`)
 
 ### Extensible User Widget API (`~/.config/ags/custom/`)
 Because AGS runs as a compiled `ags bundle` binary (`ndots-shell`), user widgets use a **safe build-time discovery pipeline**:

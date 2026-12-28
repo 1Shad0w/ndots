@@ -47,7 +47,7 @@ Before modifying or creating code for ANY task in `PLAN.md`, you MUST follow thi
 ### NVIDIA & Gaming (Production Hardware)
 - **VRAM Leak Fix:** Installer MUST deploy `/etc/nvidia/nvidia-application-profiles-rc.d/50-limit-free-buffer-pool-in-wayland-compositors.json` with `"GLVidHeapReuseRatio": 0` for `procname: "niri"`.
 - **No Hibernation Assumed:** Early KMS / `nvidia_drm.modeset=1` is safe to enable.
-- **VRR:** Use `variable-refresh-rate on-demand=true` on outputs and `variable-refresh-rate "fullscreen-only"` in `window-rule`.
+- **VRR:** Use `variable-refresh-rate on-demand=true` on outputs and boolean `variable-refresh-rate true` in gaming/media `window-rule` blocks (`niri 26.04` rejects `"fullscreen-only"` and `match is-fullscreen=true`).
 - **Gamescope:** Provide a clean Fish helper (`gs-run`) for Steam/gaming to prevent tearing and stabilize 1% lows.
 
 ### AGS v3 (Astal + Gnim + GTK4)

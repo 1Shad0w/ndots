@@ -9,8 +9,8 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 
 ## Phase 1: Modular Niri Configuration & Presets
 - [x] **1.1** Create `config/niri/config.kdl` root index with positional `include` layout per `SPEC.md §1`.
-- [ ] **1.2** Implement `modules/input.kdl`, `modules/layout.kdl` (rounded corners + explicit `border { on; }`), and `modules/binds.kdl` per `SPEC.md §5`.
-- [ ] **1.3** Implement `modules/window-rules.kdl` (VRR `fullscreen-only`, floating dialogs/Steam) and `modules/layer-rules.kdl` (blur hooks and `overlay` behavior for AGS).
+- [x] **1.2** Implement `modules/input.kdl`, `modules/layout.kdl` (rounded corners + explicit `border { on; }`), and `modules/binds.kdl` per `SPEC.md §5`.
+- [ ] **1.3** Implement `modules/window-rules.kdl` (boolean on-demand VRR for gaming/media, floating dialogs/Steam, privacy rules) and `modules/layer-rules.kdl` (blur hooks and `awww-daemon` backdrop).
 - [ ] **1.4** Implement style presets (`presets/styles/{glass,flat,floating}.kdl`), animation presets (`presets/animations/{snappy,smooth,minimal}.kdl`), and hardware profiles (`profiles/{vmware,nvidia,generic}.kdl`).
 - [ ] **1.5** Validate all combinations using `niri validate -c config/niri/config.kdl`.
 
