@@ -66,7 +66,22 @@ npm
 # Gaming helpers
 gamescope
 
-# AUR packages (to be verified live via paru in Task 0.3)
+# AUR packages (live-verified via paru on 2026-12-28)
+# Note: gtk4-session-lock API is included in extra/gtk4-layer-shell (>= 1.1).
+# Explicit libastal-*-git packages are listed instead of libastal-meta to avoid
+# unused compositor libs (hyprland/river) and forbidden libastal-niri-git.
 aylurs-gtk-shell-git
-libastal-meta
-gtk4-session-lock
+libastal-io-git
+libastal-4-git
+libastal-apps-git
+libastal-auth-git
+libastal-battery-git
+libastal-bluetooth-git
+libastal-brightness-git
+libastal-idle-notify-git
+libastal-mpris-git
+libastal-network-git
+libastal-notifd-git
+libastal-powerprofiles-git
+libastal-tray-git
+libastal-wireplumber-git

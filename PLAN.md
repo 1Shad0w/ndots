@@ -4,8 +4,8 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 
 ## Phase 0: Repository Bootstrap & VM Readiness
 - [x] **0.1** Create directory scaffold, `packages/{core,vmware,nvidia}.list`, and verify `.gitignore`.
-- [ ] **0.2** Create `config/environment.d/10-wayland.conf` (`GTK_IM_MODULE=simple`) and `config/xdg-desktop-portal/niri-portals.conf` (`FileChooser=gtk` for Thunar).
-- [ ] **0.3** Verify required Arch/AUR packages in VMware (`niri`, `xwayland-satellite`, `aylurs-gtk-shell-git`, `libastal-meta`, `gtk4-session-lock`, `awww`, `matugen`, `kitty`, `fish`, `thunar`, `open-vm-tools`).
+- [x] **0.2** Create `config/environment.d/10-wayland.conf` (`GTK_IM_MODULE=simple`) and `config/xdg-desktop-portal/niri-portals.conf` (`FileChooser=gtk` for Thunar).
+- [x] **0.3** Verify required Arch/AUR packages in VMware (`niri`, `xwayland-satellite`, `aylurs-gtk-shell-git`, explicit `libastal-*-git`, `gtk4-layer-shell`, `awww`, `matugen`, `kitty`, `fish`, `thunar`, `open-vm-tools`).
 
 ## Phase 1: Modular Niri Configuration & Presets
 - [ ] **1.1** Create `config/niri/config.kdl` root index with positional `include` layout per `SPEC.md §1`.
