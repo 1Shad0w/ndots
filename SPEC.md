@@ -63,7 +63,7 @@ Both `ndots` (Rust) and AGS (TypeScript) read and write this single source of tr
 ### Runtime Sync Flow (Zero-Restart Switching)
 When the user changes a preference in AGS Quick Settings (or via `ndots`):
 - **Style / Animation change:** Update `state.json` -> re-point `~/.config/niri/local/{style,animation}.kdl` symlink (Niri hot-reloads automatically) -> update AGS root CSS class (`.style-glass`, `.style-flat`, `.style-floating`, `.anim-snappy`, etc.).
-- **Wallpaper change:** Run `swww img <path>` -> run `matugen image <path>` -> regenerates `local/theme.kdl`, AGS `_matugen.scss`, Kitty colors, and GTK4 CSS -> AGS reloads CSS dynamically without restarting.
+- **Wallpaper change:** Run `awww img <path>` -> run `matugen image <path>` -> regenerates `local/theme.kdl`, AGS `_matugen.scss`, Kitty colors, and GTK4 CSS -> AGS reloads CSS dynamically without restarting.
 - **Gaming Mode toggle:** Flip `gamemode` in `state.json` -> hide bar (remembering previous `bar.visible` state) + enable Astal Notifd `dont_disturb = true` -> show brief `overlay` OSD toast confirming status.
 
 ---

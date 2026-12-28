@@ -3,9 +3,9 @@
 All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictly satisfy the contracts in `SPEC.md`.
 
 ## Phase 0: Repository Bootstrap & VM Readiness
-- [ ] **0.1** Create directory scaffold, `packages/{core,vmware,nvidia}.list`, and verify `.gitignore`.
+- [x] **0.1** Create directory scaffold, `packages/{core,vmware,nvidia}.list`, and verify `.gitignore`.
 - [ ] **0.2** Create `config/environment.d/10-wayland.conf` (`GTK_IM_MODULE=simple`) and `config/xdg-desktop-portal/niri-portals.conf` (`FileChooser=gtk` for Thunar).
-- [ ] **0.3** Verify required Arch/AUR packages in VMware (`niri`, `xwayland-satellite`, `aylurs-gtk-shell-git`, `libastal-meta`, `gtk4-session-lock`, `swww`, `matugen`, `kitty`, `fish`, `thunar`, `open-vm-tools`).
+- [ ] **0.3** Verify required Arch/AUR packages in VMware (`niri`, `xwayland-satellite`, `aylurs-gtk-shell-git`, `libastal-meta`, `gtk4-session-lock`, `awww`, `matugen`, `kitty`, `fish`, `thunar`, `open-vm-tools`).
 
 ## Phase 1: Modular Niri Configuration & Presets
 - [ ] **1.1** Create `config/niri/config.kdl` root index with positional `include` layout per `SPEC.md §1`.
@@ -14,10 +14,10 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 - [ ] **1.4** Implement style presets (`presets/styles/{glass,flat,floating}.kdl`), animation presets (`presets/animations/{snappy,smooth,minimal}.kdl`), and hardware profiles (`profiles/{vmware,nvidia,generic}.kdl`).
 - [ ] **1.5** Validate all combinations using `niri validate -c config/niri/config.kdl`.
 
-## Phase 2: Dynamic Theming (`swww` + `matugen`) & Base Apps
+## Phase 2: Dynamic Theming (`awww` + `matugen`) & Base Apps
 - [ ] **2.1** Configure `config/matugen/` templates generating Niri `local/theme.kdl`, AGS `_matugen.scss`, Kitty colors, and GTK4 CSS.
 - [ ] **2.2** Configure `config/kitty/`, `config/thunar/`, and `config/fish/` (prompt + `gs-run` Gamescope wrapper).
-- [ ] **2.3** Create wallpaper & theme switcher script updating `swww`, `matugen`, and `state.json`.
+- [ ] **2.3** Create wallpaper & theme switcher script updating `awww`, `matugen`, and `state.json`.
 
 ## Phase 3: AGS v3 Core Architecture (Astal + Gnim + GTK4)
 - [ ] **3.1** Scaffold `config/ags/` (`ags init`, `ags types`), i18n engine (`i18n/en.json` + `t()`), and `scripts/build-icons.ts` (stroke-to-fill SVG converter).
