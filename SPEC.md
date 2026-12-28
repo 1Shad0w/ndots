@@ -163,8 +163,17 @@ Main modifier: `Mod` (`Super`). Both **Vim (`H/J/K/L`)** and **Arrow keys** are 
 | `Mod+Shift+E` | Open AGS Power Menu |
 | `Print` / `Mod+Shift+S` | `screenshot` (interactive area) |
 | `Alt+Print` | `screenshot-window` |
-| `XF86AudioRaiseVolume` / `Lower` / `Mute` | WirePlumber (`wpctl`) volume + AGS OSD |
-| `XF86MonBrightnessUp` / `Down` | `brightnessctl` + AGS OSD |
+| `XF86AudioRaiseVolume` / `Lower` / `Mute` | WirePlumber (`wpctl`, 5% steps) + AGS OSD |
+| `XF86MonBrightnessUp` / `Down` | `brightnessctl` (5% steps) + AGS OSD |
+
+### AGS v3 IPC Action Contract (`ags request`)
+Keybinds and CLI scripts invoke the default AGS v3 instance (`"ags"`) via `ags request <action>`. The shell's `requestHandler` (Phases 3–4) MUST implement:
+- `toggle-launcher` — Toggle Integrated App Launcher (`OVERLAY`)
+- `toggle-bar` — Toggle Bar visibility (`bar.visible` in `state.json`)
+- `toggle-gamemode` — Toggle Gaming Mode (`gamemode` in `state.json`, hide bar + DND + OSD toast)
+- `toggle-quicksettings` — Toggle Quick Settings / Notifications panel (`OVERLAY`)
+- `lock` — Engage Integrated Lock Screen (`Gtk4SessionLock` / `ext-session-lock-v1`)
+- `toggle-powermenu` — Toggle Power Menu (`OVERLAY`)
 
 ---
 

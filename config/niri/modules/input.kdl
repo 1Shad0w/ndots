@@ -1,0 +1,25 @@
+// ndots — Input device configuration.
+// Keyboard layout intentionally stays empty so it inherits org.freedesktop.locale1
+// and can be overridden per machine in gitignored `local/overrides.kdl`.
+
+input {
+    keyboard {
+        xkb {
+            // Set machine-specific layout/variant/options in local/overrides.kdl.
+        }
+
+        numlock
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+    }
+
+    mouse {
+        // Default libinput profile; override in local/overrides.kdl if needed.
+    }
+
+    // Optional: uncomment in local/overrides.kdl to focus windows on hover.
+    // focus-follows-mouse max-scroll-amount="0%"
+}

@@ -8,7 +8,7 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 - [x] **0.3** Verify required Arch/AUR packages in VMware (`niri`, `xwayland-satellite`, `aylurs-gtk-shell-git`, explicit `libastal-*-git`, `gtk4-layer-shell`, `awww`, `matugen`, `kitty`, `fish`, `thunar`, `open-vm-tools`).
 
 ## Phase 1: Modular Niri Configuration & Presets
-- [ ] **1.1** Create `config/niri/config.kdl` root index with positional `include` layout per `SPEC.md §1`.
+- [x] **1.1** Create `config/niri/config.kdl` root index with positional `include` layout per `SPEC.md §1`.
 - [ ] **1.2** Implement `modules/input.kdl`, `modules/layout.kdl` (rounded corners + explicit `border { on; }`), and `modules/binds.kdl` per `SPEC.md §5`.
 - [ ] **1.3** Implement `modules/window-rules.kdl` (VRR `fullscreen-only`, floating dialogs/Steam) and `modules/layer-rules.kdl` (blur hooks and `overlay` behavior for AGS).
 - [ ] **1.4** Implement style presets (`presets/styles/{glass,flat,floating}.kdl`), animation presets (`presets/animations/{snappy,smooth,minimal}.kdl`), and hardware profiles (`profiles/{vmware,nvidia,generic}.kdl`).
