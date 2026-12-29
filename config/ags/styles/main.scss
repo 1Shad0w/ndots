@@ -85,3 +85,107 @@
   padding: 2px 8px;
   font-size: 0.85em;
 }
+
+// -----------------------------------------------------------------------------
+// Bar Layout (SPEC.md §3–4)
+// -----------------------------------------------------------------------------
+window.ndots-bar-window,
+window.ndots-bar-sensor-window {
+  background: transparent;
+}
+
+.ndots-bar-sensor {
+  background: transparent;
+}
+
+.ndots-bar-container {
+  padding: 4px 10px;
+}
+
+.bar-top .ndots-bar-container {
+  margin: 6px 8px 0 8px;
+}
+
+.bar-bottom .ndots-bar-container {
+  margin: 0 8px 6px 8px;
+}
+
+.bar-left .ndots-bar-container {
+  margin: 8px 0 8px 6px;
+  padding: 8px 4px;
+}
+
+.style-floating .ndots-bar-container {
+  padding: 0;
+}
+
+.style-floating .ndots-pill {
+  padding: 4px 10px;
+}
+
+.style-floating.bar-left .ndots-pill {
+  padding: 8px 4px;
+}
+
+.ndots-bar-btn {
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 3px 7px;
+  color: p.$on-surface;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.ndots-power-btn:hover {
+  background-color: p.$error-container;
+  color: p.$on-error-container;
+}
+
+.ndots-ws-pill {
+  min-width: 24px;
+  min-height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: p.$on-surface-variant;
+  border: none;
+
+  &.active {
+    background-color: p.$surface-container-highest;
+    color: p.$on-surface;
+  }
+
+  &.focused {
+    background-color: p.$primary;
+    color: p.$on-primary;
+    font-weight: 700;
+  }
+
+  &.urgent {
+    background-color: p.$error;
+    color: p.$on-error;
+  }
+}
+
+.ndots-active-window {
+  font-weight: 600;
+  color: p.$on-surface;
+}
+
+.ndots-clock {
+  font-weight: 600;
+  color: p.$on-surface;
+}
+
+.ndots-hardware-chip {
+  font-size: 0.85em;
+  color: p.$on-surface-variant;
+}
+
+.ndots-indicator-item {
+  padding: 0 2px;
+  color: p.$on-surface;
+}

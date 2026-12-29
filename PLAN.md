@@ -24,7 +24,7 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 - [x] **3.2** Build `services/state.ts` (atomic read/write & reactive watch for `~/.config/ndots/state.json`) and `services/theme.ts` (live style/anim/bar/gamemode switcher per `SPEC.md §2`).
 - [x] **3.3** Build `services/niri.ts` (native JSON IPC client consuming `niri msg --json event-stream` and dispatching actions via `$NIRI_SOCKET`).
 - [x] **3.4** Implement `widgets/registry.ts` and `scripts/build-shell.ts` (build-time discovery for `~/.config/ags/custom/*.tsx` with error boundaries + `ags bundle` to `~/.local/bin/ndots-shell`).
-- [ ] **3.5** Create `config/systemd/user/ags.service` bound to `niri.service` (no UWSM) and verify clean startup via `journalctl --user -u ags.service`.
+- [x] **3.5** Create `config/systemd/user/ags.service` bound to `niri.service` (no UWSM) and verify clean startup via `journalctl --user -u ags.service`.
 
 ## Phase 4: AGS v3 Modules (end-4 Feature Set)
 - [ ] **4.1** **Bar** (`widgets/bar/`): dynamic `top`/`left`/`bottom` layout, hide & auto-hide edge sensor, Workspaces, Active Window, Clock, MPRIS, Systray, and custom widget slots.
