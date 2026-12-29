@@ -4,6 +4,7 @@ import style from "./styles/main.scss"
 import { t } from "./i18n/index.ts"
 import { reloadCss, toggleBarVisible, toggleGamingMode } from "./services/theme.ts"
 import { createBarForMonitor, type BarHandle } from "./widgets/bar/Bar.tsx"
+import { createLauncher } from "./widgets/launcher/Launcher.tsx"
 
 export type RequestAction = (args: string[]) => string | Promise<string>
 
@@ -76,6 +77,10 @@ app.start({
     reloadCss().catch((error) => {
       console.error("app: initial CSS reload failed:", error)
     })
+    const launcher = createLauncher()
+    app.add_window(launcher.window)
+    registerRequestHandler("toggle-launcher", () => String(launcher.toggle()))
+
     syncMonitors()
     const display = Gdk.Display.get_default()
     const monitors = display?.get_monitors() as

@@ -189,3 +189,63 @@ window.ndots-bar-sensor-window {
   padding: 0 2px;
   color: p.$on-surface;
 }
+
+// -----------------------------------------------------------------------------
+// Integrated App Launcher (OVERLAY layer, SPEC.md §4)
+// -----------------------------------------------------------------------------
+window.ndots-launcher-window {
+  background: transparent;
+}
+
+.ndots-launcher-scrim {
+  background-color: rgba(0, 0, 0, 0.42);
+}
+
+.ndots-launcher-card {
+  padding: 18px;
+}
+
+.ndots-launcher-title {
+  font-size: 0.9em;
+  font-weight: 700;
+  color: p.$on-surface-variant;
+}
+
+.ndots-launcher-entry {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: p.$surface-container-lowest;
+  color: p.$on-surface;
+  border: 1px solid p.$outline-subtle;
+}
+
+.ndots-launcher-row {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: transparent;
+  color: p.$on-surface;
+  border: none;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  &.selected {
+    background-color: p.$primary-container;
+    color: p.$on-primary-container;
+  }
+}
+
+.ndots-launcher-name {
+  font-weight: 600;
+}
+
+.ndots-launcher-desc {
+  font-size: 0.85em;
+  color: p.$on-surface-variant;
+}
+
+.ndots-launcher-empty {
+  padding: 24px 0;
+  color: p.$on-surface-variant;
+}
