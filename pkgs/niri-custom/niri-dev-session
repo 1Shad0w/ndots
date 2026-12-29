@@ -1,0 +1,54 @@
+#!/bin/sh
+
+# Detect if being run as a user service, which implies external session management,
+# exec compositor directly.
+if [ -n "${MANAGERPID:-}" ] && [ "${SYSTEMD_EXEC_PID:-}" = "$$" ]; then
+    case "$(ps -p "$MANAGERPID" -o cmd=)" in
+    *systemd*--user*)
+        exec /usr/local/bin/niri-dev --session
+        ;;
+    esac
+fi
+
+if [ -n "${SHELL:-}" ] &&
+   grep -q "$SHELL" /etc/shells &&
+   ! (echo "$SHELL" | grep -q "false") &&
+   ! (echo "$SHELL" | grep -q "nologin"); then
+  if [ "${1:-}" != '-l' ]; then
+    exec bash -c "exec -l '$SHELL' -c '$0 -l $*'"
+  else
+    shift
+  fi
+fi
+
+# Start the parallel niri-dev session via systemd --user.
+if hash systemctl >/dev/null 2>&1; then
+    # Refuse to launch if either stock niri or parallel niri-dev is already active.
+    if systemctl --user -q is-active niri.service || systemctl --user -q is-active niri-dev.service; then
+        echo 'A niri or niri-dev session is already running.' >&2
+        exit 1
+    fi
+
+    # Reset failed state of all user units.
+    systemctl --user reset-failed
+
+    # Import the login manager environment.
+    systemctl --user import-environment
+
+    # Keep D-Bus activation environment aligned with systemd --user.
+    if hash dbus-update-activation-environment 2>/dev/null; then
+        dbus-update-activation-environment --all
+    fi
+
+    # Start niri-dev and wait for it to terminate.
+    systemctl --user --wait start niri-dev.service
+
+    # Force stop of graphical-session.target.
+    systemctl --user start --job-mode=replace-irreversibly niri-dev-shutdown.target
+
+    # Unset session environment variables set for this compositor run.
+    systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP NIRI_SOCKET
+else
+    echo 'No systemd detected; please run /usr/local/bin/niri-dev --session directly.' >&2
+    exit 1
+fi

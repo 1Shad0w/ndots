@@ -1,8 +1,7 @@
 [Unit]
 Description=ndots AGS v3 Desktop Shell
 PartOf=graphical-session.target
-BindsTo=niri.service
-After=niri.service graphical-session.target
+After=niri.service niri-dev.service graphical-session.target
 Requisite=graphical-session.target
 StartLimitIntervalSec=30
 StartLimitBurst=5
@@ -18,4 +17,4 @@ StandardOutput=journal
 StandardError=journal
 
 [Install]
-WantedBy=niri.service
+WantedBy=niri.service niri-dev.service

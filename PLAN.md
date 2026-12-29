@@ -42,7 +42,7 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 - [x] **5.6** Implement `install`, `update`, `uninstall`, `rebuild-shell`, and `doctor` subcommands + end-to-end test inside VMware.
 
 ## Phase 6: Custom Parallel Niri Fork (`install-fork`)
-- [ ] **6.1** Create `pkgs/niri-custom/PKGBUILD` tracking user's `niri-wm/niri` fork (`custom` branch), compiling `--release` (preserving user `RUSTFLAGS`), installing `/usr/local/bin/niri-dev` and `niri-dev.desktop` without conflicting with official `niri`.
+- [x] **6.1** Create `pkgs/niri-custom/PKGBUILD` tracking user's `niri-wm/niri` fork (`custom` branch), compiling `--release` (preserving user `RUSTFLAGS`), installing `/usr/local/bin/niri-dev` and `niri-dev.desktop` without conflicting with official `niri`.
 - [ ] **6.2** Wire `ndots install-fork` in the Rust installer and verify windowed test execution.
 
 ## Phase 7: Bare-Metal NVIDIA Migration & Public Release

@@ -1,0 +1,97 @@
+# Maintainer: ndots contributors
+# Parallel dev build of a custom Niri fork installed alongside official extra/niri.
+# Override source repo or branch at build time via NIRI_FORK_URL / NIRI_FORK_BRANCH.
+
+pkgname=niri-custom
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='A scrollable-tiling Wayland compositor (custom parallel niri-dev build)'
+arch=('x86_64')
+_repo_url="${NIRI_FORK_URL:-https://github.com/1Shad0w/niri.git}"
+_branch="${NIRI_FORK_BRANCH:-custom}"
+url="${_repo_url%.git}"
+license=('GPL-3.0-or-later')
+depends=(
+  'cairo'
+  'glib2'
+  'glibc'
+  'libdisplay-info'
+  'libgcc'
+  'libinput'
+  'libpipewire'
+  'libxkbcommon'
+  'mesa'
+  'pango'
+  'pixman'
+  'seatd'
+  'systemd-libs'
+  'xdg-desktop-portal-impl'
+)
+makedepends=(
+  'clang'
+  'git'
+  'rust'
+)
+optdepends=(
+  'bash: for niri-dev-session script'
+  'org.freedesktop.secrets: for apps relying on the secrets portal'
+  'xwayland-satellite: for running X11 apps in XWayland'
+  'xdg-desktop-portal-gtk: GTK file chooser portal'
+  'xdg-desktop-portal-gnome: screencasting portal'
+)
+provides=('niri-dev')
+# Must install cleanly alongside official extra/niri with zero file conflicts.
+conflicts=()
+# Prevent GCC C-LTO from breaking Rust FFI static libs while keeping Cargo --release intact.
+options=('!lto')
+source=(
+  "niri::git+${_repo_url}#branch=${_branch}"
+  'niri-dev.desktop'
+  'niri-dev-session'
+  'niri-dev.service'
+  'niri-dev-shutdown.target'
+)
+sha256sums=(
+  'SKIP'
+  '01fa0fa80e5c7f2fc38801dfc075393aa4eab45daa78202f35ad38c268eff26b'
+  'dc3c7a8e3850da1943d11618f02f6ea8110289e58a5af0004074217f2af536a2'
+  '60758998943f10ce194ecadb0651cf4790bb484712ae5570374ecbcd314a44f4'
+  '2a3292b63279930d51148336f98776431a4981cdef36a089b92d7d7ebb97050f'
+)
+
+pkgver() {
+  cd "${srcdir}/niri"
+  if git describe --long --tags --abbrev=7 >/dev/null 2>&1; then
+    git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  else
+    local base_ver
+    base_ver="$(sed -nE 's/^version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' Cargo.toml | head -n1)"
+    printf '%s.r%s.g%s\n' "${base_ver:-0.1.0}" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  fi
+}
+
+prepare() {
+  cd "${srcdir}/niri"
+  export CARGO_TARGET_DIR=target
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "${srcdir}/niri"
+  # Preserve user and makepkg.conf RUSTFLAGS verbatim (do not override).
+  export CARGO_TARGET_DIR=target
+  export NIRI_BUILD_COMMIT="$(git rev-parse --short=7 HEAD)"
+  cargo build --frozen --release --features default
+}
+
+package() {
+  cd "${srcdir}/niri"
+  install -Dm755 target/release/niri "${pkgdir}/usr/local/bin/niri-dev"
+  install -Dm755 "${srcdir}/niri-dev-session" "${pkgdir}/usr/local/bin/niri-dev-session"
+  install -Dm644 "${srcdir}/niri-dev.desktop" "${pkgdir}/usr/share/wayland-sessions/niri-dev.desktop"
+  install -Dm644 "${srcdir}/niri-dev.service" "${pkgdir}/usr/lib/systemd/user/niri-dev.service"
+  install -Dm644 "${srcdir}/niri-dev-shutdown.target" "${pkgdir}/usr/lib/systemd/user/niri-dev-shutdown.target"
+  if [ -f LICENSE ]; then
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  fi
+}
