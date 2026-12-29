@@ -24,8 +24,14 @@
   },
   "packages": {
     "installing": "Installing packages from {list}...",
+    "repo_step": "official Arch repositories (pacman)",
+    "aur_step": "AUR (paru)",
     "failed": "Package installation failed for: {packages}",
-    "recovery": "Choose recovery action: [R]etry / [e]dit / [i]gnore"
+    "recovery": "Choose recovery action: [R]etry / [e]dit / [i]gnore",
+    "edit_prompt": "Edit space-separated package list",
+    "invalid_choice": "Please enter R, e, or i.",
+    "ignored": "Skipped failed package batch: {list}",
+    "none_to_install": "No packages to install for {list}."
   },
   "deploy": {
     "backup_created": "Backed up existing file to {path}",

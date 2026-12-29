@@ -1,5 +1,6 @@
 mod hardware;
 mod i18n;
+mod packages;
 mod prompts;
 
 use anyhow::Result;
