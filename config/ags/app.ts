@@ -1,8 +1,9 @@
 import app from "ags/gtk4/app"
 import style from "./styles/main.scss"
 import { t } from "./i18n/index.ts"
+import { reloadCss, toggleBarVisible, toggleGamingMode } from "./services/theme.ts"
 
-export type RequestAction = (args: string[]) => string
+export type RequestAction = (args: string[]) => string | Promise<string>
 
 const requestHandlers = new Map<string, RequestAction>()
 
@@ -11,10 +12,9 @@ export function registerRequestHandler(action: string, handler: RequestAction): 
 }
 
 registerRequestHandler("ping", () => "pong")
-registerRequestHandler("reload-css", () => {
-  app.apply_css(style, true)
-  return "ok"
-})
+registerRequestHandler("reload-css", () => reloadCss())
+registerRequestHandler("toggle-bar", async () => String(await toggleBarVisible()))
+registerRequestHandler("toggle-gamemode", async () => String(await toggleGamingMode()))
 
 app.start({
   instanceName: "ags",
@@ -27,14 +27,17 @@ app.start({
       res(t("errors.unknown_action", { action }))
       return
     }
-    try {
-      res(handler(rest))
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error)
-      res(t("errors.action_failed", { action, message }))
-    }
+    Promise.resolve()
+      .then(() => handler(rest))
+      .then((output) => res(output))
+      .catch((error) => {
+        const message = error instanceof Error ? error.message : String(error)
+        res(t("errors.action_failed", { action, message }))
+      })
   },
   main() {
-    // Phase 3.2–4 modules mount windows and register IPC actions here.
+    reloadCss().catch((error) => {
+      console.error("app: initial CSS reload failed:", error)
+    })
   },
 })

@@ -1,0 +1,43 @@
+// Fallback palette mirroring Matugen output (`config/matugen/templates/ags-matugen.scss`).
+// Used at bundle time and whenever `~/.config/ags/styles/_matugen.scss` does not exist yet.
+
+$primary: #89b4fa;
+$on-primary: #11111b;
+$primary-container: #1e3a5f;
+$on-primary-container: #d8e7ff;
+
+$secondary: #b4befe;
+$on-secondary: #11111b;
+$secondary-container: #2e3456;
+$on-secondary-container: #e0e3ff;
+
+$tertiary: #cba6f7;
+$on-tertiary: #11111b;
+
+$error: #f38ba8;
+$on-error: #11111b;
+$error-container: #5c2233;
+$on-error-container: #ffd8e4;
+
+$surface: #111318;
+$surface-dim: #0c0e13;
+$surface-bright: #363940;
+$surface-container-lowest: #0c0e13;
+$surface-container-low: #181a20;
+$surface-container: #1d2026;
+$surface-container-high: #272a31;
+$surface-container-highest: #32353c;
+
+$on-surface: #e2e4ec;
+$on-surface-variant: #b7bcc8;
+$outline: #8e9099;
+$outline-variant: #43474e;
+$shadow: #000000;
+$scrim: #000000;
+
+// Pre-computed translucent surface tokens matching SPEC.md §3 opacities
+$surface-glass: rgba(29, 32, 38, 0.72);
+$surface-flat: rgba(29, 32, 38, 0.98);
+$surface-floating: rgba(29, 32, 38, 0.85);
+$outline-subtle: rgba(142, 144, 153, 0.35);
+$primary-glow: rgba(137, 180, 250, 0.25);

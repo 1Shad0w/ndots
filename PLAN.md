@@ -20,7 +20,7 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 - [x] **2.3** Create wallpaper & theme switcher script updating `awww`, `matugen`, and `state.json`.
 
 ## Phase 3: AGS v3 Core Architecture (Astal + Gnim + GTK4)
-- [ ] **3.1** Scaffold `config/ags/` (`ags init`, `ags types`), i18n engine (`i18n/en.json` + `t()`), and `scripts/build-icons.ts` (stroke-to-fill SVG converter).
+- [x] **3.1** Scaffold `config/ags/` (`ags init`, `ags types`), i18n engine (`i18n/en.json` + `t()`), and `scripts/build-icons.ts` (stroke-to-fill SVG converter).
 - [ ] **3.2** Build `services/state.ts` (atomic read/write & reactive watch for `~/.config/ndots/state.json`) and `services/theme.ts` (live style/anim/bar/gamemode switcher per `SPEC.md §2`).
 - [ ] **3.3** Build `services/niri.ts` (native JSON IPC client consuming `niri msg --json event-stream` and dispatching actions via `$NIRI_SOCKET`).
 - [ ] **3.4** Implement `widgets/registry.ts` and `scripts/build-shell.ts` (build-time discovery for `~/.config/ags/custom/*.tsx` with error boundaries + `ags bundle` to `~/.local/bin/ndots-shell`).
