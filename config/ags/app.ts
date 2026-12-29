@@ -4,9 +4,11 @@ import style from "./styles/main.scss"
 import { t } from "./i18n/index.ts"
 import { reloadCss, toggleBarVisible, toggleGamingMode } from "./services/theme.ts"
 import { createBarForMonitor, type BarHandle } from "./widgets/bar/Bar.tsx"
+import { createCalendar } from "./widgets/calendar/Calendar.tsx"
 import { createLauncher } from "./widgets/launcher/Launcher.tsx"
 import { createNotifications } from "./widgets/notifications/Notifications.tsx"
 import { createOsd } from "./widgets/notifications/Osd.tsx"
+import { createQuickSettings } from "./widgets/quicksettings/QuickSettings.tsx"
 
 export type RequestAction = (args: string[]) => string | Promise<string>
 
@@ -80,8 +82,28 @@ app.start({
       console.error("app: initial CSS reload failed:", error)
     })
     const launcher = createLauncher()
+    const quickSettings = createQuickSettings(() => {
+      launcher.hide()
+      calendar.hide()
+    })
+    const calendar = createCalendar(() => {
+      launcher.hide()
+      quickSettings.hide()
+    })
+
     app.add_window(launcher.window)
-    registerRequestHandler("toggle-launcher", () => String(launcher.toggle()))
+    app.add_window(quickSettings.window)
+    app.add_window(calendar.window)
+
+    registerRequestHandler("toggle-launcher", () => {
+      if (!launcher.window.get_visible()) {
+        quickSettings.hide()
+        calendar.hide()
+      }
+      return String(launcher.toggle())
+    })
+    registerRequestHandler("toggle-quicksettings", () => String(quickSettings.toggle()))
+    registerRequestHandler("toggle-calendar", () => String(calendar.toggle()))
 
     const notifications = createNotifications()
     app.add_window(notifications.window)

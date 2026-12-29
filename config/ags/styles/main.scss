@@ -336,3 +336,81 @@ window.ndots-osd-window {
   border-radius: 999px;
   background-color: p.$primary;
 }
+
+// -----------------------------------------------------------------------------
+// Quick Settings & Calendar / Notification History (OVERLAY layer, SPEC.md §4)
+// -----------------------------------------------------------------------------
+window.ndots-qs-window,
+window.ndots-cal-window {
+  background: transparent;
+}
+
+.ndots-qs-scrim {
+  background-color: rgba(0, 0, 0, 0.28);
+}
+
+.ndots-qs-card {
+  margin: 48px 12px 12px 12px;
+  padding: 16px;
+}
+
+.ndots-cal-card {
+  margin: 48px 12px 12px 12px;
+  padding: 16px;
+}
+
+.ndots-qs-title {
+  font-size: 1em;
+  font-weight: 700;
+  color: p.$on-surface;
+}
+
+.ndots-qs-section-label {
+  font-size: 0.85em;
+  font-weight: 600;
+  color: p.$on-surface-variant;
+}
+
+.ndots-qs-toggle,
+.ndots-qs-chip {
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: none;
+  background-color: p.$surface-container-highest;
+  color: p.$on-surface;
+
+  &:hover {
+    background-color: p.$surface-bright;
+  }
+
+  &.active {
+    background-color: p.$primary;
+    color: p.$on-primary;
+    font-weight: 600;
+  }
+}
+
+.ndots-qs-scale trough {
+  min-height: 6px;
+  border-radius: 999px;
+  background-color: p.$surface-container-highest;
+}
+
+.ndots-qs-scale highlight {
+  min-height: 6px;
+  border-radius: 999px;
+  background-color: p.$primary;
+}
+
+.ndots-calendar-widget {
+  background-color: p.$surface-container-low;
+  border-radius: 10px;
+  padding: 6px;
+  color: p.$on-surface;
+}
+
+.ndots-history-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: p.$surface-container-low;
+}
