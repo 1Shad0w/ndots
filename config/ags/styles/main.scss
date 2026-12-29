@@ -76,3 +76,12 @@
 .ndots-error {
   color: p.$error;
 }
+
+// Fault-isolation badge shown when a custom user widget throws at runtime
+.ndots-widget-error {
+  background-color: p.$error-container;
+  color: p.$on-error-container;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 0.85em;
+}
