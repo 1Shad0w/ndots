@@ -5,6 +5,8 @@ import { t } from "./i18n/index.ts"
 import { reloadCss, toggleBarVisible, toggleGamingMode } from "./services/theme.ts"
 import { createBarForMonitor, type BarHandle } from "./widgets/bar/Bar.tsx"
 import { createLauncher } from "./widgets/launcher/Launcher.tsx"
+import { createNotifications } from "./widgets/notifications/Notifications.tsx"
+import { createOsd } from "./widgets/notifications/Osd.tsx"
 
 export type RequestAction = (args: string[]) => string | Promise<string>
 
@@ -80,6 +82,12 @@ app.start({
     const launcher = createLauncher()
     app.add_window(launcher.window)
     registerRequestHandler("toggle-launcher", () => String(launcher.toggle()))
+
+    const notifications = createNotifications()
+    app.add_window(notifications.window)
+
+    const osd = createOsd()
+    app.add_window(osd.window)
 
     syncMonitors()
     const display = Gdk.Display.get_default()

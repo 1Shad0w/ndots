@@ -249,3 +249,90 @@ window.ndots-launcher-window {
   padding: 24px 0;
   color: p.$on-surface-variant;
 }
+
+// -----------------------------------------------------------------------------
+// Notifications & OSD (OVERLAY layer, SPEC.md §4)
+// -----------------------------------------------------------------------------
+window.ndots-notifications-window,
+window.ndots-osd-window {
+  background: transparent;
+}
+
+.ndots-notif-list {
+  margin: 12px;
+}
+
+.ndots-notif-card {
+  padding: 12px 14px;
+
+  &.critical {
+    border: 2px solid p.$error;
+  }
+
+  &.low {
+    opacity: 0.92;
+  }
+}
+
+.ndots-notif-app {
+  font-size: 0.85em;
+  font-weight: 600;
+  color: p.$on-surface-variant;
+}
+
+.ndots-notif-close {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 0 6px;
+  color: p.$on-surface-variant;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: p.$on-surface;
+  }
+}
+
+.ndots-notif-summary {
+  font-weight: 700;
+  color: p.$on-surface;
+}
+
+.ndots-notif-body {
+  color: p.$on-surface-variant;
+}
+
+.ndots-notif-action {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: p.$surface-container-highest;
+  color: p.$on-surface;
+  border: none;
+
+  &:hover {
+    background-color: p.$primary;
+    color: p.$on-primary;
+  }
+}
+
+.ndots-osd-card {
+  margin-bottom: 36px;
+  padding: 12px 16px;
+}
+
+.ndots-osd-label {
+  font-weight: 600;
+  color: p.$on-surface;
+}
+
+.ndots-osd-bar trough {
+  min-height: 6px;
+  border-radius: 999px;
+  background-color: p.$surface-container-highest;
+}
+
+.ndots-osd-bar progress {
+  min-height: 6px;
+  border-radius: 999px;
+  background-color: p.$primary;
+}
