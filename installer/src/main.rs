@@ -1,3 +1,4 @@
+mod hardware;
 mod i18n;
 
 use anyhow::Result;
