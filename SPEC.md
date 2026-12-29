@@ -115,6 +115,7 @@ All AGS `Astal.Window` surfaces MUST declare the matching `namespace` so `config
 - `ndots-calendar` (`OVERLAY`)
 - `ndots-notifications` (`OVERLAY`)
 - `ndots-osd` (`OVERLAY`)
+- `ndots-hardware` (`OVERLAY`)
 - `ndots-powermenu` (`OVERLAY`)
 
 ### Extensible User Widget API (`~/.config/ags/custom/`)
@@ -182,7 +183,9 @@ Keybinds and CLI scripts invoke the default AGS v3 instance (`"ags"`) via `ags r
 - `toggle-bar` — Toggle Bar visibility (`bar.visible` in `state.json`)
 - `toggle-gamemode` — Toggle Gaming Mode (`gamemode` in `state.json`, hide bar + DND + OSD toast)
 - `toggle-quicksettings` — Toggle Quick Settings / Notifications panel (`OVERLAY`)
-- `lock` — Engage Integrated Lock Screen (`Gtk4SessionLock` / `ext-session-lock-v1`)
+- `toggle-calendar` — Toggle Calendar & Notification History popover (`OVERLAY`)
+- `toggle-hardware` — Toggle Hardware Monitor popover (`OVERLAY`)
+- `lock` / `lock-screen` — Engage Integrated Lock Screen (`Gtk4SessionLock` / `ext-session-lock-v1`)
 - `toggle-powermenu` — Toggle Power Menu (`OVERLAY`)
 - `reload-css` — Recompile/reload AGS CSS after Matugen regenerates `_matugen.scss`
 

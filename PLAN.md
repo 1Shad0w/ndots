@@ -30,7 +30,7 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 - [x] **4.1** **Bar** (`widgets/bar/`): dynamic `top`/`left`/`bottom` layout, hide & auto-hide edge sensor, Workspaces, Active Window, Clock, MPRIS, Systray, and custom widget slots.
 - [x] **4.2** **Integrated App Launcher** (`widgets/launcher/`): fuzzy search on `OVERLAY` layer.
 - [x] **4.3** **Notifications & OSD** (`widgets/notifications/`): Astal Notifd + Volume/Brightness/GamingMode OSD on `OVERLAY` layer.
-- [ ] **4.4** **Quick Settings & Calendar** (`widgets/quicksettings/`, `widgets/calendar/`): WirePlumber, Network, Bluetooth, DND, Gaming Mode, live Style/Anim/Bar/Wallpaper switchers, notification history.
+- [x] **4.4** **Quick Settings & Calendar** (`widgets/quicksettings/`, `widgets/calendar/`): WirePlumber, Network, Bluetooth, DND, Gaming Mode, live Style/Anim/Bar/Wallpaper switchers, notification history.
 - [ ] **4.5** **Integrated Lock Screen, Hardware Monitor & Power Menu** (`widgets/lockscreen/`, `widgets/hardware/`, `widgets/powermenu/`): `gtk4-session-lock` PAM lock screen, CPU/RAM/GPU/VRAM monitor (NVIDIA-ready + DRM fallback), and session actions.
 
 ## Phase 5: Interactive Rust Installer (`ndots`)

@@ -14,9 +14,9 @@ layer-rule {
 // Base blur hook for all ndots AGS v3 surfaces (default: disabled; enabled by style presets).
 // Namespace contract (SPEC.md §4):
 //   ndots-bar, ndots-launcher, ndots-quicksettings, ndots-calendar,
-//   ndots-notifications, ndots-osd, ndots-powermenu
+//   ndots-notifications, ndots-osd, ndots-hardware, ndots-powermenu
 layer-rule {
-    match namespace=r#"^ndots-(bar|launcher|quicksettings|calendar|notifications|osd|powermenu)$"#
+    match namespace=r#"^ndots-(bar|launcher|quicksettings|calendar|notifications|osd|hardware|powermenu)$"#
     background-effect {
         blur false
         xray false

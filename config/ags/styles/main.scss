@@ -414,3 +414,92 @@ window.ndots-cal-window {
   border-radius: 10px;
   background-color: p.$surface-container-low;
 }
+
+// -----------------------------------------------------------------------------
+// Lock Screen, Hardware Monitor & Power Menu (SPEC.md §4)
+// -----------------------------------------------------------------------------
+window.ndots-lock-window {
+  background-color: p.$surface-dim;
+}
+
+.ndots-lock-backdrop {
+  background-color: rgba(12, 14, 19, 0.88);
+}
+
+.ndots-lock-clock {
+  font-size: 4.5em;
+  font-weight: 700;
+  color: p.$on-surface;
+}
+
+.ndots-lock-date {
+  font-size: 1.2em;
+  color: p.$on-surface-variant;
+}
+
+.ndots-lock-card {
+  padding: 20px;
+}
+
+.ndots-lock-user {
+  font-size: 1.05em;
+  font-weight: 600;
+  color: p.$on-surface;
+}
+
+.ndots-lock-entry {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: p.$surface-container-lowest;
+  color: p.$on-surface;
+  border: 1px solid p.$outline-subtle;
+}
+
+.ndots-lock-status {
+  font-size: 0.9em;
+  min-height: 1.2em;
+}
+
+window.ndots-hw-window,
+window.ndots-power-window {
+  background: transparent;
+}
+
+.ndots-hw-card {
+  margin: 48px 12px 12px 12px;
+  padding: 16px;
+}
+
+.ndots-hw-bar trough {
+  min-height: 8px;
+  border-radius: 999px;
+  background-color: p.$surface-container-highest;
+}
+
+.ndots-hw-bar progress {
+  min-height: 8px;
+  border-radius: 999px;
+  background-color: p.$primary;
+}
+
+.ndots-power-card {
+  padding: 20px;
+}
+
+.ndots-power-action {
+  padding: 12px;
+  border-radius: 12px;
+  background-color: p.$surface-container-highest;
+  color: p.$on-surface;
+  border: none;
+
+  &:hover {
+    background-color: p.$primary;
+    color: p.$on-primary;
+  }
+
+  &.destructive:hover {
+    background-color: p.$error;
+    color: p.$on-error;
+  }
+}

@@ -67,19 +67,23 @@
     "prompt": "Enter password to unlock",
     "unlock": "Unlock",
     "authenticating": "Authenticating...",
-    "failed": "Authentication failed"
+    "failed": "Authentication failed",
+    "unsupported": "Session lock protocol is not supported by this compositor"
   },
   "powermenu": {
     "lock": "Lock",
     "logout": "Log out",
+    "suspend": "Suspend",
     "reboot": "Reboot",
     "shutdown": "Shut down"
   },
   "hardware": {
+    "title": "Hardware Monitor",
     "cpu": "CPU",
     "ram": "RAM",
     "gpu": "GPU",
-    "vram": "VRAM"
+    "vram": "VRAM",
+    "unavailable": "Unavailable"
   },
   "calendar": {
     "title": "Calendar"

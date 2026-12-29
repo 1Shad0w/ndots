@@ -52,7 +52,15 @@ function buildBuiltinModule(
           orientation === "vertical" ? Gtk.Orientation.VERTICAL : Gtk.Orientation.HORIZONTAL,
         spacing: 6,
       })
-      box.append(HardwareSummary(orientation))
+      const hwBtn = new Gtk.Button({
+        child: HardwareSummary(orientation),
+        has_frame: false,
+        can_focus: false,
+        tooltip_text: t("hardware.title"),
+      })
+      hwBtn.add_css_class("ndots-bar-btn")
+      hwBtn.connect("clicked", () => dispatch("toggle-hardware"))
+      box.append(hwBtn)
       box.append(StatusIndicators(orientation))
       return box
     }

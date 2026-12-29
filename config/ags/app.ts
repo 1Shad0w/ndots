@@ -5,9 +5,12 @@ import { t } from "./i18n/index.ts"
 import { reloadCss, toggleBarVisible, toggleGamingMode } from "./services/theme.ts"
 import { createBarForMonitor, type BarHandle } from "./widgets/bar/Bar.tsx"
 import { createCalendar } from "./widgets/calendar/Calendar.tsx"
+import { createHardwareMonitor } from "./widgets/hardware/HardwareMonitor.tsx"
 import { createLauncher } from "./widgets/launcher/Launcher.tsx"
+import { createLockScreen } from "./widgets/lockscreen/LockScreen.tsx"
 import { createNotifications } from "./widgets/notifications/Notifications.tsx"
 import { createOsd } from "./widgets/notifications/Osd.tsx"
+import { createPowerMenu } from "./widgets/powermenu/PowerMenu.tsx"
 import { createQuickSettings } from "./widgets/quicksettings/QuickSettings.tsx"
 
 export type RequestAction = (args: string[]) => string | Promise<string>
@@ -81,29 +84,46 @@ app.start({
     reloadCss().catch((error) => {
       console.error("app: initial CSS reload failed:", error)
     })
+    const lockScreen = createLockScreen()
+    const closeAllPanels = (except?: string) => {
+      if (except !== "launcher") launcher.hide()
+      if (except !== "quicksettings") quickSettings.hide()
+      if (except !== "calendar") calendar.hide()
+      if (except !== "hardware") hardwareMonitor.hide()
+      if (except !== "powermenu") powerMenu.hide()
+    }
+
     const launcher = createLauncher()
-    const quickSettings = createQuickSettings(() => {
-      launcher.hide()
-      calendar.hide()
-    })
-    const calendar = createCalendar(() => {
-      launcher.hide()
-      quickSettings.hide()
-    })
+    const quickSettings = createQuickSettings(() => closeAllPanels("quicksettings"))
+    const calendar = createCalendar(() => closeAllPanels("calendar"))
+    const hardwareMonitor = createHardwareMonitor(() => closeAllPanels("hardware"))
+    const powerMenu = createPowerMenu(
+      () => lockScreen.lock(),
+      () => closeAllPanels("powermenu"),
+    )
 
     app.add_window(launcher.window)
     app.add_window(quickSettings.window)
     app.add_window(calendar.window)
+    app.add_window(hardwareMonitor.window)
+    app.add_window(powerMenu.window)
 
     registerRequestHandler("toggle-launcher", () => {
-      if (!launcher.window.get_visible()) {
-        quickSettings.hide()
-        calendar.hide()
-      }
+      if (!launcher.window.get_visible()) closeAllPanels("launcher")
       return String(launcher.toggle())
     })
     registerRequestHandler("toggle-quicksettings", () => String(quickSettings.toggle()))
     registerRequestHandler("toggle-calendar", () => String(calendar.toggle()))
+    registerRequestHandler("toggle-hardware", () => String(hardwareMonitor.toggle()))
+    registerRequestHandler("toggle-powermenu", () => String(powerMenu.toggle()))
+    registerRequestHandler("lock", () => {
+      closeAllPanels()
+      return String(lockScreen.lock())
+    })
+    registerRequestHandler("lock-screen", () => {
+      closeAllPanels()
+      return String(lockScreen.lock())
+    })
 
     const notifications = createNotifications()
     app.add_window(notifications.window)
