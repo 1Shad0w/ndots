@@ -35,7 +35,7 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 
 ## Phase 5: Interactive Rust Installer (`ndots`)
 - [x] **5.1** Create `bootstrap.sh` and scaffold `installer/` Cargo project with `clap`, `serde`, interactive prompts, and `locales/en.json` i18n helper.
-- [ ] **5.2** Implement `hardware.rs` (DRM driver detection `vmwgfx`/`nvidia`/`generic` + active kernel detection for `nvidia-open` vs `nvidia-open-dkms`).
+- [x] **5.2** Implement `hardware.rs` (DRM driver detection `vmwgfx`/`nvidia`/`generic` + active kernel detection for `nvidia-open` vs `nvidia-open-dkms`).
 - [ ] **5.3** Implement `prompts.rs` (onboarding menu per `SPEC.md §6` persisting to `~/.config/ndots/installer.json` and initializing `state.json`).
 - [ ] **5.4** Implement `packages.rs` (modular `.list` installer via `pacman`/`paru --needed` with interactive `[R]etry / [e]dit / [i]gnore`).
 - [ ] **5.5** Implement `deploy.rs` (timestamped backups, granular symlinks, `local/` setup, NVIDIA VRAM JSON deployment, `ags bundle`, `systemd --user` enablement).

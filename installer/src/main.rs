@@ -1,5 +1,6 @@
 mod hardware;
 mod i18n;
+mod prompts;
 
 use anyhow::Result;
 use clap::{Parser, Subcommand};

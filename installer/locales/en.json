@@ -18,7 +18,9 @@
     "animation": "Select animation preset",
     "bar_position": "Select bar position",
     "keyboard_layout": "Enter XKB keyboard layout (e.g. us, es)",
-    "nvidia_confirm": "Apply NVIDIA system tweaks (driver package, VRAM reuse profile, early KMS check)?"
+    "nvidia_confirm": "Apply NVIDIA system tweaks (driver package, VRAM reuse profile, early KMS check)?",
+    "choice_none": "none",
+    "choice_custom": "custom"
   },
   "packages": {
     "installing": "Installing packages from {list}...",
