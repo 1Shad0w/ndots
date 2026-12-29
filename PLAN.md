@@ -11,8 +11,8 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 - [x] **1.1** Create `config/niri/config.kdl` root index with positional `include` layout per `SPEC.md §1`.
 - [x] **1.2** Implement `modules/input.kdl`, `modules/layout.kdl` (rounded corners + explicit `border { on; }`), and `modules/binds.kdl` per `SPEC.md §5`.
 - [x] **1.3** Implement `modules/window-rules.kdl` (boolean on-demand VRR for gaming/media, floating dialogs/Steam, privacy rules) and `modules/layer-rules.kdl` (blur hooks and `awww-daemon` backdrop).
-- [ ] **1.4** Implement style presets (`presets/styles/{glass,flat,floating}.kdl`), animation presets (`presets/animations/{snappy,smooth,minimal}.kdl`), and hardware profiles (`profiles/{vmware,nvidia,generic}.kdl`).
-- [ ] **1.5** Validate all combinations using `niri validate -c config/niri/config.kdl`.
+- [x] **1.4** Implement style presets (`presets/styles/{glass,flat,floating}.kdl`), animation presets (`presets/animations/{snappy,smooth,minimal}.kdl`), and hardware profiles (`profiles/{vmware,nvidia,generic}.kdl`).
+- [x] **1.5** Validate all combinations using `niri validate -c config/niri/config.kdl`.
 
 ## Phase 2: Dynamic Theming (`awww` + `matugen`) & Base Apps
 - [ ] **2.1** Configure `config/matugen/` templates generating Niri `local/theme.kdl`, AGS `_matugen.scss`, Kitty colors, and GTK4 CSS.

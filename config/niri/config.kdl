@@ -22,14 +22,12 @@ hotkey-overlay {
 
 // -----------------------------------------------------------------------------
 // Tracked core modules (Tasks 1.2 & 1.3).
-// Marked optional=true during incremental Phase 1 build so `niri validate`
-// passes after Task 1.1; tightened to required includes in Task 1.5.
 // -----------------------------------------------------------------------------
-include optional=true "modules/input.kdl"
-include optional=true "modules/layout.kdl"
-include optional=true "modules/binds.kdl"
-include optional=true "modules/window-rules.kdl"
-include optional=true "modules/layer-rules.kdl"
+include "modules/input.kdl"
+include "modules/layout.kdl"
+include "modules/binds.kdl"
+include "modules/window-rules.kdl"
+include "modules/layer-rules.kdl"
 
 // -----------------------------------------------------------------------------
 // Local dynamic & machine-specific overrides (gitignored, SPEC.md §1).
