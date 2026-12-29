@@ -1,0 +1,23 @@
+# ndots — Matugen 4.2.0 configuration.
+# Deployed via symlink to ~/.config/matugen/config.toml.
+# Wallpaper setting is intentionally omitted because `awww` manages wallpapers.
+
+[config]
+
+[templates.niri]
+input_path = '~/.config/matugen/templates/niri-theme.kdl'
+output_path = '~/.config/niri/local/theme.kdl'
+
+[templates.ags]
+input_path = '~/.config/matugen/templates/ags-matugen.scss'
+output_path = '~/.config/ags/styles/_matugen.scss'
+post_hook = 'ags request reload-css >/dev/null 2>&1 || true'
+
+[templates.kitty]
+input_path = '~/.config/matugen/templates/kitty-colors.conf'
+output_path = '~/.config/kitty/colors.conf'
+post_hook = 'pkill -USR1 kitty >/dev/null 2>&1 || true'
+
+[templates.gtk4]
+input_path = '~/.config/matugen/templates/gtk4.css'
+output_path = '~/.config/gtk-4.0/gtk.css'
