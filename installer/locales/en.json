@@ -1,7 +1,22 @@
 {
   "cli": {
     "about": "Interactive Arch Linux + Niri + AGS v3 dotfiles installer",
-    "pending_subcommand": "Subcommand '{command}' is scheduled for implementation in Task 5.6."
+    "install_fork_pending": "Subcommand 'install-fork' will be wired in Task 6.2 once pkgs/niri-custom/PKGBUILD is created.",
+    "dry_run_banner": "[DRY RUN] No files will be modified and no system commands will be executed.",
+    "dry_run_profile": "Detected GPU profile: {profile} (kernel: {kernel})",
+    "dry_run_packages": "Planned packages: {repo} official repo (pacman), {aur} AUR (paru)",
+    "dry_run_links": "Planned managed symlinks: {count} core + 3 niri/local presets",
+    "dry_run_nvidia": "Would deploy NVIDIA VRAM reuse profile to {path}",
+    "dry_run_shell": "Would rebuild AGS shell binary at {path}",
+    "dry_run_uninstall": "Would remove up to {count} managed symlink(s); system packages are never purged.",
+    "dry_run_backup_available": "Latest backup available for restore: {path}",
+    "install_complete": "ndots installation complete.",
+    "update_complete": "ndots update complete.",
+    "uninstall_complete": "ndots uninstall complete (removed {count} managed symlink(s); system packages untouched).",
+    "uninstall_restore_prompt": "Restore latest backup from {path}?",
+    "uninstall_no_backup": "No previous backups found.",
+    "nvidia_modeset_warning": "Warning: nvidia_drm.modeset=1 was not found in /proc/cmdline; enable early KMS in your bootloader.",
+    "config_missing_reconfigure": "No existing installer.json found; running onboarding prompts."
   },
   "common": {
     "yes": "Yes",
@@ -43,13 +58,41 @@
     "nvidia_profile_written": "Deployed NVIDIA VRAM reuse profile to {path}",
     "shell_rebuilt": "Rebuilt AGS shell binary at {path}",
     "service_enabled": "Enabled ags.service via systemd --user",
+    "service_restarted": "Restarted ags.service via systemd --user",
     "service_warning": "Could not activate ags.service right now (start it after logging into Niri)."
   },
   "doctor": {
     "header": "ndots System Health Check",
     "ok": "[OK] {check}",
     "warn": "[WARN] {check}",
-    "fail": "[FAIL] {check}"
+    "fail": "[FAIL] {check}",
+    "niri_deployed_ok": "Niri config valid ({path})",
+    "niri_deployed_fail": "Niri config validation failed ({path})",
+    "niri_repo_only": "Deployed Niri config missing; repo config valid ({path})",
+    "niri_missing_bin": "niri binary not found in PATH",
+    "shell_ok": "Compiled AGS shell binary executable ({path})",
+    "shell_missing": "Compiled AGS shell binary missing or not executable ({path})",
+    "service_ok": "ags.service is active/enabled via systemd --user",
+    "service_inactive": "ags.service is not active/enabled yet (expected outside a live Niri session)",
+    "portal_ok": "XDG portal config sets FileChooser=gtk ({path})",
+    "portal_missing": "XDG portal config not deployed ({path})",
+    "portal_invalid": "XDG portal config missing FileChooser=gtk ({path})",
+    "portal_pkgs_ok": "xdg-desktop-portal-gtk and xdg-desktop-portal-gnome installed",
+    "portal_pkgs_missing": "Missing xdg-desktop-portal-gtk or xdg-desktop-portal-gnome",
+    "env_ok": "Wayland environment.d config valid and GDK_BACKEND unset ({path})",
+    "env_missing": "Wayland environment.d config not deployed ({path})",
+    "env_gdk_backend": "GDK_BACKEND is set in {path} (breaks Niri PipeWire screencasting)",
+    "gpu_summary": "GPU profile: {profile} (drivers: {drivers}; kernel: {kernel})",
+    "hw_link_ok": "niri/local/hardware.kdl matches profile '{profile}'",
+    "hw_link_warn": "niri/local/hardware.kdl missing or does not match profile '{profile}'",
+    "no_uwsm_ok": "uwsm is not installed (native niri-session)",
+    "uwsm_present": "uwsm is installed (ndots uses native niri-session without uwsm)",
+    "nvidia_vram_ok": "NVIDIA VRAM reuse profile valid ({path})",
+    "nvidia_vram_missing": "NVIDIA VRAM reuse profile missing ({path})",
+    "nvidia_vram_invalid": "NVIDIA VRAM reuse profile invalid or missing GLVidHeapReuseRatio=0 ({path})",
+    "nvidia_modeset_ok": "Kernel cmdline includes nvidia_drm.modeset=1",
+    "nvidia_modeset_warn": "Kernel cmdline missing nvidia_drm.modeset=1",
+    "failed_summary": "One or more doctor checks failed."
   },
   "errors": {
     "missing_repo": "Could not locate ndots repository root."

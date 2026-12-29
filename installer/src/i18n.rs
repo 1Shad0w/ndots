@@ -95,10 +95,7 @@ mod tests {
     fn resolves_default_english_keys() {
         set_locale("en");
         assert_eq!(t("common.done"), "Done");
-        assert_eq!(
-            t_args("cli.pending_subcommand", &[("command", "doctor")]),
-            "Subcommand 'doctor' is scheduled for implementation in Task 5.6."
-        );
+        assert_eq!(t_args("doctor.ok", &[("check", "niri")]), "[OK] niri");
     }
 
     #[test]

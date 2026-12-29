@@ -71,6 +71,8 @@ pub struct InstallerConfig {
     pub bar_position: BarPosition,
     pub keyboard_layout: String,
     pub apply_nvidia_tweaks: bool,
+    #[serde(default)]
+    pub repo_root: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -115,7 +117,6 @@ pub struct NdotsState {
     pub custom_widgets: Vec<String>,
 }
 
-#[allow(dead_code)]
 pub fn default_installer_config(hw: &HardwareInfo, locale: &str) -> InstallerConfig {
     InstallerConfig {
         schema_version: SCHEMA_VERSION,
@@ -128,10 +129,10 @@ pub fn default_installer_config(hw: &HardwareInfo, locale: &str) -> InstallerCon
         bar_position: BarPosition::Top,
         keyboard_layout: "us".to_string(),
         apply_nvidia_tweaks: hw.profile == GpuProfile::Nvidia,
+        repo_root: None,
     }
 }
 
-#[allow(dead_code)]
 pub fn build_initial_state(cfg: &InstallerConfig, existing: Option<&NdotsState>) -> NdotsState {
     if let Some(prev) = existing {
         return NdotsState {
@@ -208,31 +209,26 @@ pub fn write_json_atomic<T: Serialize>(path: &Path, value: &T) -> Result<()> {
     write_res
 }
 
-#[allow(dead_code)]
 pub fn save_installer_config(path: &Path, cfg: &InstallerConfig) -> Result<()> {
     write_json_atomic(path, cfg)
 }
 
-#[allow(dead_code)]
 pub fn load_installer_config(path: &Path) -> Result<InstallerConfig> {
     let text =
         fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
     serde_json::from_str(&text).with_context(|| format!("invalid JSON in {}", path.display()))
 }
 
-#[allow(dead_code)]
 pub fn save_state(path: &Path, state: &NdotsState) -> Result<()> {
     write_json_atomic(path, state)
 }
 
-#[allow(dead_code)]
 pub fn load_state(path: &Path) -> Result<NdotsState> {
     let text =
         fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
     serde_json::from_str(&text).with_context(|| format!("invalid JSON in {}", path.display()))
 }
 
-#[allow(dead_code)]
 pub fn run_onboarding_prompts(hw: &HardwareInfo, locale: &str) -> Result<InstallerConfig> {
     let none_label = i18n::t("prompts.choice_none");
     let custom_label = i18n::t("prompts.choice_custom");
@@ -343,6 +339,7 @@ pub fn run_onboarding_prompts(hw: &HardwareInfo, locale: &str) -> Result<Install
         bar_position,
         keyboard_layout: keyboard_layout.trim().to_string(),
         apply_nvidia_tweaks,
+        repo_root: None,
     })
 }
 

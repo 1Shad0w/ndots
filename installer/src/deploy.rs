@@ -191,7 +191,6 @@ input {{\n    keyboard {{\n        xkb {{\n            layout \"{layout}\"\n    
     )
 }
 
-#[allow(dead_code)]
 pub fn deploy_dotfiles(
     repo_root: &Path,
     cfg_home: &Path,
@@ -276,7 +275,6 @@ pub fn deploy_dotfiles(
     Ok(created_backup.then_some(backup_root))
 }
 
-#[allow(dead_code)]
 pub fn remove_managed_symlinks(repo_root: &Path, cfg_home: &Path) -> Result<usize> {
     let mut removed = 0;
 
@@ -326,7 +324,6 @@ pub fn remove_managed_symlinks(repo_root: &Path, cfg_home: &Path) -> Result<usiz
     Ok(removed)
 }
 
-#[allow(dead_code)]
 pub fn latest_backup_dir(backup_base: &Path) -> Option<PathBuf> {
     let mut dirs: Vec<PathBuf> = fs::read_dir(backup_base)
         .ok()?
@@ -338,7 +335,6 @@ pub fn latest_backup_dir(backup_base: &Path) -> Option<PathBuf> {
     dirs.pop()
 }
 
-#[allow(dead_code)]
 fn restore_recursive(src: &Path, dst: &Path) -> Result<usize> {
     let mut restored = 0;
     for entry in fs::read_dir(src)? {
@@ -373,7 +369,6 @@ fn restore_recursive(src: &Path, dst: &Path) -> Result<usize> {
     Ok(restored)
 }
 
-#[allow(dead_code)]
 pub fn restore_backup(backup_dir: &Path, cfg_home: &Path) -> Result<usize> {
     if !backup_dir.is_dir() {
         bail!("backup directory not found: {}", backup_dir.display());
@@ -381,7 +376,6 @@ pub fn restore_backup(backup_dir: &Path, cfg_home: &Path) -> Result<usize> {
     restore_recursive(backup_dir, cfg_home)
 }
 
-#[allow(dead_code)]
 pub fn deploy_nvidia_vram_profile() -> Result<()> {
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -413,7 +407,6 @@ pub fn deploy_nvidia_vram_profile() -> Result<()> {
     Ok(())
 }
 
-#[allow(dead_code)]
 pub fn rebuild_shell(repo_root: &Path, out_bin: &Path) -> Result<()> {
     let script = repo_root.join("scripts/build-shell.ts");
     let status = Command::new("node")
@@ -435,7 +428,6 @@ pub fn rebuild_shell(repo_root: &Path, out_bin: &Path) -> Result<()> {
     Ok(())
 }
 
-#[allow(dead_code)]
 pub fn enable_ags_service() -> Result<()> {
     let reload = Command::new("systemctl")
         .args(["--user", "daemon-reload"])
@@ -451,7 +443,21 @@ pub fn enable_ags_service() -> Result<()> {
     Ok(())
 }
 
-#[allow(dead_code)]
+pub fn restart_ags_service() -> Result<()> {
+    let reload = Command::new("systemctl")
+        .args(["--user", "daemon-reload"])
+        .status();
+    let restart = Command::new("systemctl")
+        .args(["--user", "try-restart", "ags.service"])
+        .status();
+    if reload.is_ok_and(|s| s.success()) && restart.is_ok_and(|s| s.success()) {
+        println!("{}", i18n::t("deploy.service_restarted"));
+    } else {
+        eprintln!("{}", i18n::t("deploy.service_warning"));
+    }
+    Ok(())
+}
+
 pub fn disable_ags_service() {
     let _ = Command::new("systemctl")
         .args(["--user", "disable", "--now", "ags.service"])

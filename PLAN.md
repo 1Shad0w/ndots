@@ -38,8 +38,8 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 - [x] **5.2** Implement `hardware.rs` (DRM driver detection `vmwgfx`/`nvidia`/`generic` + active kernel detection for `nvidia-open` vs `nvidia-open-dkms`).
 - [x] **5.3** Implement `prompts.rs` (onboarding menu per `SPEC.md §6` persisting to `~/.config/ndots/installer.json` and initializing `state.json`).
 - [x] **5.4** Implement `packages.rs` (modular `.list` installer via `pacman`/`paru --needed` with interactive `[R]etry / [e]dit / [i]gnore`).
-- [ ] **5.5** Implement `deploy.rs` (timestamped backups, granular symlinks, `local/` setup, NVIDIA VRAM JSON deployment, `ags bundle`, `systemd --user` enablement).
-- [ ] **5.6** Implement `install`, `update`, `uninstall`, `rebuild-shell`, and `doctor` subcommands + end-to-end test inside VMware.
+- [x] **5.5** Implement `deploy.rs` (timestamped backups, granular symlinks, `local/` setup, NVIDIA VRAM JSON deployment, `ags bundle`, `systemd --user` enablement).
+- [x] **5.6** Implement `install`, `update`, `uninstall`, `rebuild-shell`, and `doctor` subcommands + end-to-end test inside VMware.
 
 ## Phase 6: Custom Parallel Niri Fork (`install-fork`)
 - [ ] **6.1** Create `pkgs/niri-custom/PKGBUILD` tracking user's `niri-wm/niri` fork (`custom` branch), compiling `--release` (preserving user `RUSTFLAGS`), installing `/usr/local/bin/niri-dev` and `niri-dev.desktop` without conflicting with official `niri`.

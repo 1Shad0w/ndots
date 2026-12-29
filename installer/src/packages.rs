@@ -60,7 +60,6 @@ pub fn load_package_list(path: &Path) -> Result<Vec<String>> {
     Ok(parse_package_list(&content))
 }
 
-#[allow(dead_code)]
 pub fn build_package_plan(
     repo_root: &Path,
     cfg: &InstallerConfig,
@@ -108,7 +107,7 @@ pub fn split_repo_and_aur(
     (repo, aur)
 }
 
-fn is_official_repo_package(pkg: &str) -> bool {
+pub fn is_official_repo_package(pkg: &str) -> bool {
     Command::new("pacman")
         .args(["-Si", pkg])
         .stdout(Stdio::null())
@@ -193,7 +192,6 @@ fn install_batch_with_recovery(
     }
 }
 
-#[allow(dead_code)]
 pub fn install_packages(repo_root: &Path, cfg: &InstallerConfig, hw: &HardwareInfo) -> Result<()> {
     let plan = build_package_plan(repo_root, cfg, hw)?;
     let (repo_pkgs, aur_pkgs) = split_repo_and_aur(&plan, is_official_repo_package);

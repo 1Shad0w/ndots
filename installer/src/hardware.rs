@@ -16,7 +16,6 @@ pub enum GpuProfile {
     Generic,
 }
 
-#[allow(dead_code)]
 impl GpuProfile {
     pub fn as_str(self) -> &'static str {
         match self {
@@ -26,6 +25,7 @@ impl GpuProfile {
         }
     }
 
+    #[allow(dead_code)]
     pub fn package_list(self) -> Option<&'static str> {
         match self {
             Self::Vmware => Some("packages/vmware.list"),
@@ -42,7 +42,6 @@ pub struct NvidiaDriverSelection {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-#[allow(dead_code)]
 pub struct HardwareInfo {
     pub profile: GpuProfile,
     pub drivers: Vec<String>,
@@ -135,7 +134,6 @@ pub fn has_nvidia_drm_modeset(cmdline: &str) -> bool {
         .any(|token| token == "nvidia_drm.modeset=1")
 }
 
-#[allow(dead_code)]
 pub fn detect_system_hardware() -> HardwareInfo {
     let drivers = detect_drm_drivers(Path::new(DRM_DIR));
     let profile = classify_gpu_profile(&drivers);
