@@ -15,7 +15,7 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 - [x] **1.5** Validate all combinations using `niri validate -c config/niri/config.kdl`.
 
 ## Phase 2: Dynamic Theming (`awww` + `matugen`) & Base Apps
-- [ ] **2.1** Configure `config/matugen/` templates generating Niri `local/theme.kdl`, AGS `_matugen.scss`, Kitty colors, and GTK4 CSS.
+- [x] **2.1** Configure `config/matugen/` templates generating Niri `local/theme.kdl`, AGS `_matugen.scss`, Kitty colors, and GTK4 CSS.
 - [ ] **2.2** Configure `config/kitty/`, `config/thunar/`, and `config/fish/` (prompt + `gs-run` Gamescope wrapper).
 - [ ] **2.3** Create wallpaper & theme switcher script updating `awww`, `matugen`, and `state.json`.
 
