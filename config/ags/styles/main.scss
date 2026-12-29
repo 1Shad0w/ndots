@@ -1,0 +1,18 @@
+// ndots — Base GTK4 stylesheet (Task 3.1 bootstrap).
+// Compiles standalone before Matugen generates gitignored `_matugen.scss`.
+// Dynamic Matugen palette + glass/flat/floating style tokens plug in during Task 3.2.
+
+* {
+  font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
+}
+
+.ndots-surface {
+  background-color: rgba(17, 19, 24, 0.72);
+  color: #e1e2e9;
+  border: 1px solid rgba(142, 144, 153, 0.35);
+  border-radius: 12px;
+}
+
+.ndots-mono {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+}

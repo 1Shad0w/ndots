@@ -1,0 +1,9 @@
+{
+  "name": "ndots-shell",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ags": "*",
+    "gnim": "*"
+  }
+}

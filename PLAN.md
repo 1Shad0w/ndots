@@ -17,7 +17,7 @@ All tasks MUST follow the Plan-Mode-First Mentor Loop in `AGENTS.md` and strictl
 ## Phase 2: Dynamic Theming (`awww` + `matugen`) & Base Apps
 - [x] **2.1** Configure `config/matugen/` templates generating Niri `local/theme.kdl`, AGS `_matugen.scss`, Kitty colors, and GTK4 CSS.
 - [x] **2.2** Configure `config/kitty/`, `config/thunar/`, and `config/fish/` (prompt + `gs-run` Gamescope wrapper).
-- [ ] **2.3** Create wallpaper & theme switcher script updating `awww`, `matugen`, and `state.json`.
+- [x] **2.3** Create wallpaper & theme switcher script updating `awww`, `matugen`, and `state.json`.
 
 ## Phase 3: AGS v3 Core Architecture (Astal + Gnim + GTK4)
 - [ ] **3.1** Scaffold `config/ags/` (`ags init`, `ags types`), i18n engine (`i18n/en.json` + `t()`), and `scripts/build-icons.ts` (stroke-to-fill SVG converter).

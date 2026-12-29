@@ -1,0 +1,87 @@
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "close": "Close",
+    "apply": "Apply",
+    "reset": "Reset",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "on": "On",
+    "off": "Off",
+    "unknown": "Unknown"
+  },
+  "bar": {
+    "workspaces": "Workspaces",
+    "no_window": "Desktop",
+    "clock_tooltip": "Open calendar & notifications",
+    "quicksettings_tooltip": "Open quick settings",
+    "power_tooltip": "Open power menu"
+  },
+  "launcher": {
+    "title": "Applications",
+    "placeholder": "Search applications...",
+    "empty": "No matching applications"
+  },
+  "quicksettings": {
+    "title": "Quick Settings",
+    "audio": "Audio",
+    "network": "Network",
+    "bluetooth": "Bluetooth",
+    "dnd": "Do Not Disturb",
+    "gamemode": "Gaming Mode",
+    "style": "Style",
+    "animation": "Animation",
+    "bar_position": "Bar Position",
+    "bar_visible": "Show Bar",
+    "bar_autohide": "Auto-hide Bar",
+    "wallpaper": "Wallpaper",
+    "style_glass": "Glass",
+    "style_flat": "Flat",
+    "style_floating": "Floating",
+    "anim_snappy": "Snappy",
+    "anim_smooth": "Smooth",
+    "anim_minimal": "Minimal",
+    "pos_top": "Top",
+    "pos_left": "Left",
+    "pos_bottom": "Bottom"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "clear_all": "Clear all",
+    "empty": "No notifications"
+  },
+  "osd": {
+    "volume": "Volume {value}%",
+    "muted": "Muted",
+    "brightness": "Brightness {value}%",
+    "gamemode_on": "Gaming Mode enabled",
+    "gamemode_off": "Gaming Mode disabled"
+  },
+  "lockscreen": {
+    "prompt": "Enter password to unlock",
+    "unlock": "Unlock",
+    "authenticating": "Authenticating...",
+    "failed": "Authentication failed"
+  },
+  "powermenu": {
+    "lock": "Lock",
+    "logout": "Log out",
+    "reboot": "Reboot",
+    "shutdown": "Shut down"
+  },
+  "hardware": {
+    "cpu": "CPU",
+    "ram": "RAM",
+    "gpu": "GPU",
+    "vram": "VRAM"
+  },
+  "calendar": {
+    "title": "Calendar"
+  },
+  "errors": {
+    "unknown_action": "Unknown action: {action}",
+    "action_failed": "Action '{action}' failed: {message}",
+    "widget_error": "Widget error"
+  }
+}
