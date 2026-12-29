@@ -1,0 +1,8 @@
+// ndots animation preset: minimal (SPEC.md §3)
+// Animations disabled for zero visual latency and maximum responsiveness.
+
+animations {
+    off
+
+    // Alternative: replace `off` with `slowdown 0.35` if you prefer ultra-fast motion.
+}

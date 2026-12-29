@@ -1,0 +1,42 @@
+// ndots style preset: floating (SPEC.md §3)
+// Detached pill-style bar surfaces, subtle blur & shadow, generous 14px corners.
+// Colors are NOT set here so Matugen (`local/theme.kdl`) remains independent.
+
+layout {
+    gaps 14
+
+    border {
+        on
+        width 2
+    }
+
+    shadow {
+        on
+        softness 20
+        spread 2
+        offset x=0 y=4
+        color "#00000044"
+    }
+}
+
+window-rule {
+    geometry-corner-radius 14
+    clip-to-geometry true
+}
+
+layer-rule {
+    match namespace=r#"^ndots-(bar|launcher|quicksettings|calendar|notifications|osd|powermenu)$"#
+    background-effect {
+        blur true
+        xray false
+        noise 0.01
+        saturation 1.08
+    }
+    shadow {
+        on
+        softness 16
+        spread 1
+        offset x=0 y=3
+        color "#00000038"
+    }
+}

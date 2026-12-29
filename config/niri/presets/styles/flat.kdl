@@ -1,0 +1,32 @@
+// ndots style preset: flat (SPEC.md §3)
+// Solid crisp surfaces, zero blur overhead, zero shadows, 10px corners.
+// Colors are NOT set here so Matugen (`local/theme.kdl`) remains independent.
+
+layout {
+    gaps 8
+
+    border {
+        on
+        width 2
+    }
+
+    shadow {
+        off
+    }
+}
+
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+layer-rule {
+    match namespace=r#"^ndots-(bar|launcher|quicksettings|calendar|notifications|osd|powermenu)$"#
+    background-effect {
+        blur false
+        xray false
+    }
+    shadow {
+        off
+    }
+}

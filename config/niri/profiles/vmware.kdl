@@ -1,0 +1,8 @@
+// ndots hardware profile: vmware (vmwgfx)
+// Isolated to VMware guests; never deployed on bare-metal NVIDIA/AMD/Intel.
+// Physical/virtual monitor resolution & scale belong in gitignored `local/overrides.kdl`.
+
+debug {
+    // Avoid invisible or flickering hardware cursor artifacts under vmwgfx.
+    disable-cursor-plane
+}

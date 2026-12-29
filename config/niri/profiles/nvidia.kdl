@@ -1,0 +1,20 @@
+// ndots hardware profile: nvidia
+// Isolated strictly to NVIDIA systems (AGENTS.md §4).
+// Requires `nvidia_drm.modeset=1` and the VRAM reuse profile deployed by `ndots`.
+// Define physical monitors, refresh rate, and `variable-refresh-rate on-demand=true`
+// in gitignored `local/overrides.kdl`.
+
+environment {
+    __GLX_VENDOR_LIBRARY_NAME "nvidia"
+    LIBVA_DRIVER_NAME "nvidia"
+    NVD_BACKEND "direct"
+
+    // Usually unnecessary on modern nvidia-open + egl-wayland and problematic on
+    // hybrid GPU laptops; uncomment only if a specific app requires it.
+    // GBM_BACKEND "nvidia-drm"
+}
+
+debug {
+    // Uncomment only if you observe frame pacing glitches on your driver version.
+    // wait-for-frame-completion-before-queueing
+}

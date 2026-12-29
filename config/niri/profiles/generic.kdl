@@ -1,0 +1,3 @@
+// ndots hardware profile: generic (AMD / Intel / fallback)
+// Uses clean Wayland defaults with no GPU-specific overrides.
+// Define physical monitors, scale, and VRR in gitignored `local/overrides.kdl`.
