@@ -1,3 +1,4 @@
+mod deploy;
 mod hardware;
 mod i18n;
 mod packages;

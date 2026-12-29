@@ -36,8 +36,14 @@
   "deploy": {
     "backup_created": "Backed up existing file to {path}",
     "linked": "Linked {target} -> {source}",
+    "overrides_created": "Created user overrides file at {path}",
+    "overrides_kept": "Kept existing user overrides file at {path}",
+    "symlink_removed": "Removed managed symlink {path}",
+    "backup_restored": "Restored {path} from backup",
     "nvidia_profile_written": "Deployed NVIDIA VRAM reuse profile to {path}",
-    "shell_rebuilt": "Rebuilt AGS shell binary at {path}"
+    "shell_rebuilt": "Rebuilt AGS shell binary at {path}",
+    "service_enabled": "Enabled ags.service via systemd --user",
+    "service_warning": "Could not activate ags.service right now (start it after logging into Niri)."
   },
   "doctor": {
     "header": "ndots System Health Check",
