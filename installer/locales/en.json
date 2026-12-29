@@ -1,0 +1,43 @@
+{
+  "cli": {
+    "about": "Interactive Arch Linux + Niri + AGS v3 dotfiles installer",
+    "pending_subcommand": "Subcommand '{command}' is scheduled for implementation in Task 5.6."
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No",
+    "cancel": "Cancelled",
+    "done": "Done"
+  },
+  "prompts": {
+    "gpu_profile": "Select GPU profile",
+    "browser": "Select default browser",
+    "editor": "Select default code editor",
+    "editor_custom": "Enter custom editor package name",
+    "style": "Select visual style preset",
+    "animation": "Select animation preset",
+    "bar_position": "Select bar position",
+    "keyboard_layout": "Enter XKB keyboard layout (e.g. us, es)",
+    "nvidia_confirm": "Apply NVIDIA system tweaks (driver package, VRAM reuse profile, early KMS check)?"
+  },
+  "packages": {
+    "installing": "Installing packages from {list}...",
+    "failed": "Package installation failed for: {packages}",
+    "recovery": "Choose recovery action: [R]etry / [e]dit / [i]gnore"
+  },
+  "deploy": {
+    "backup_created": "Backed up existing file to {path}",
+    "linked": "Linked {target} -> {source}",
+    "nvidia_profile_written": "Deployed NVIDIA VRAM reuse profile to {path}",
+    "shell_rebuilt": "Rebuilt AGS shell binary at {path}"
+  },
+  "doctor": {
+    "header": "ndots System Health Check",
+    "ok": "[OK] {check}",
+    "warn": "[WARN] {check}",
+    "fail": "[FAIL] {check}"
+  },
+  "errors": {
+    "missing_repo": "Could not locate ndots repository root."
+  }
+}
